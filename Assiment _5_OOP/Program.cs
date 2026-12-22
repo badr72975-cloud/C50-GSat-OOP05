@@ -35,7 +35,29 @@
             // when we have value type safe , ref contain the ref => class person ,class address
             //if icreate it do the problem because donot there independent copy 
             #endregion
+            #region Question3
+            //a) What is a static field, and how is it different from an instance field?
+            // A static field belongs to the class itself (shared across all instances, one copy in memory),
+            // whereas an instance field belongs to each individual object (each 'new' instance gets its own copy).
 
+            //b) What is a static method? Can a static method directly access instance members?
+            // A static method belongs to the class and can be called without an instance. No, it cannot directly access instance members (no 'this' reference).
+
+            //c) What is a static constructor, and when is it executed?
+            // A static constructor initializes static data; CLR runs it automatically once before the first use of the class.
+
+            //d) What is a static class? Can you create an object from a static class?
+            // A static class can only contain static members and cannot be instantiated (no 'new') or inherited.
+
+
+
+
+
+
+
+
+
+            #endregion
         }
     }
 }
