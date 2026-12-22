@@ -1,4 +1,6 @@
-﻿namespace Assiment__5_OOP
+﻿using System.Reflection.Metadata;
+
+namespace Assiment__5_OOP
 {
     internal class Program
     {
@@ -48,6 +50,33 @@
 
             //d) What is a static class? Can you create an object from a static class?
             // A static class can only contain static members and cannot be instantiated (no 'new') or inherited.
+
+
+
+
+
+
+
+
+
+            #endregion
+
+            #region Question4
+            //a) What is an Extension Method?
+            //a) A static method that adds new functionality to an existing type without modifying 
+            //it or using inheritance, called like an instance method.
+
+            //b) What keyword must be used in the first parameter of an extension method?
+            //The 'this' keyword.
+
+            //c) Where must an extension method be declared?
+            // Inside a non-nested static class.
+
+            //d) Can an extension method access private members of the class it extends?
+            // No, only accessible members (mainly public; internal if within the same assembly).
+
+
+
 
 
 
