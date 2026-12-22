@@ -77,15 +77,22 @@ namespace Assiment__5_OOP
 
 
 
+            #endregion
+            #region Question5
+            //a) What is a Partial Class?
+            //claas i can part it of another file
 
+            //b) Why would a developer split one class into multiple files?
+            //Organize the code ,readable code , if i have generate class and i want change or
+            //provide it i save my change if there update in generate class
 
+            //c) What is a Partial Method?
+            // method have signeture only and i complete it in another class
 
-
-
-
-
-
-
+            //d) What happens if a declared partial method has no implementation?
+            //d) No compiler error for a standard partial method (no explicit access modifier);
+            // the compiler removes the declaration and its calls. (Explicitly public/extern/non-void declarations in modern C#
+            // require an implementation.)
             #endregion
         }
     }
