@@ -1,4 +1,5 @@
-﻿using System.Reflection.Metadata;
+﻿using AssimentOOP2;
+using System.Reflection.Metadata;
 
 namespace Assiment__5_OOP
 {
@@ -93,6 +94,62 @@ namespace Assiment__5_OOP
             //d) No compiler error for a standard partial method (no explicit access modifier);
             // the compiler removes the declaration and its calls. (Explicitly public/extern/non-void declarations in modern C#
             // require an implementation.)
+            #endregion
+
+
+            #region practical
+            Shipment shipment1 = new StandardShipment("SH1", "LAP", 5, 4, new DeliveryAddress("cairo", "TAHREER",15));
+            Shipment shipment2 = shipment1;
+
+            shipment2.Description = "computer";
+            Console.WriteLine("====================Object copying===============");
+            Console.WriteLine($" Original Shipment{shipment1.Description}");
+            Console.WriteLine($" Assigned Shipment{shipment2.Description}");
+            Console.WriteLine($"the Same object : {ReferenceEquals(shipment1.Description, shipment2.Description)}");
+            Shipment shipment3 = shipment1.CopyShipment();
+          
+            shipment3.DeliveryFee = 15;
+            Console.WriteLine("====================After change===============");
+
+            Console.WriteLine(shipment1.DeliveryFee);
+            Console.WriteLine(shipment3.DeliveryFee);
+
+            Console.WriteLine("====================Shallow Copy===============");
+
+            Shipment shipment4 = shipment1.ShallowCopy();
+            Console.WriteLine($"Original Shipment Address :{shipment1}");
+            Console.WriteLine($"Oopied Shipment Address :{shipment4}");
+            shipment4.Destination.City = "Alex";
+            Console.WriteLine("====================Changing copied shipment address...===============");
+            Console.WriteLine($"Original Shipment Address :{shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address :{shipment4.Destination.City}");
+            Console.WriteLine($"Same DeliveryAddress Object :{ReferenceEquals(shipment1.Destination.City, shipment4.Destination.City)}" );
+
+
+            Console.WriteLine("====================Deep Copy===============");
+
+            Shipment shipment5 = shipment1.DeepCopy();
+            Console.WriteLine($"Original Shipment Address :{shipment1}");
+            Console.WriteLine($"Oopied Shipment Address :{shipment5}");
+            shipment5.Destination.City = "Giza";
+            Console.WriteLine("====================Changing copied shipment address...===============");
+            Console.WriteLine($"Original Shipment Address :{shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address :{shipment5.Destination.City}");
+            Console.WriteLine($"Same DeliveryAddress Object :{ReferenceEquals(shipment1.Destination.City, shipment5.Destination.City)}");
+            Shipment shipment6 = new StandardShipment("SH4444441", "LAP", 5, 4, new DeliveryAddress("cairo", "TAHREER", 15));
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+
+            shipment1.UpdateTrackingStatus("Out For Delivery");
+            Console.WriteLine($"{shipment1.GetSummary()}");
+            Console.WriteLine($"{shipment1.IsDelivered()}");
+
+
+
+            DeliveryUtilities.PrintSystemTitle("Delivery Center");
+            shipment1.UpdateTrackingStatus("Delivered");
+            Console.WriteLine(shipment1.GetSummary());
+            Console.WriteLine($"Is Delivered : {shipment1.IsDelivered()}"); 
             #endregion
         }
     }
